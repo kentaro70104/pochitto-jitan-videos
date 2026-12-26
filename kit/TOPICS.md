@@ -1,0 +1,24 @@
+# 題材リスト（使ったら行を消し、LEARNINGSを見て足す）
+済: 02 SUMIFS（$の付け忘れで全部0）
+
+## 本編向き
+- VLOOKUPの4つ目を省くと、違う値が返る（FALSE / 完全一致）
+- 見た目は同じなのに一致しない（空白・全角半角。TRIM、ASC、SUBSTITUTE）
+- フィルターしたのに合計が変わらない（SUM と SUBTOTAL）
+- 表示と合計が1円ずれる（表示形式と ROUND）
+- 重複を見つける（COUNTIFS。大文字小文字や長い番号の落とし穴）
+- 列を足したら VLOOKUP が壊れた（INDEX と MATCH）
+- IFERROR が本当の間違いを隠す
+- 月末日と営業日の計算（EOMONTH、NETWORKDAYS）
+- 住所や氏名を分ける（LEFT、FIND、MID）
+- 文字になった数字を直す（VALUE、*1）
+
+## ショート向き
+- 平均が変わる。空白と0の違い（AVERAGE）
+- COUNT と COUNTA の違い
+- 日付から曜日を出す（TEXT）
+- 条件つきの最大値（MAXIFS）
+- 上位3つの合計（LARGE）
+- 0埋めの番号を作る（TEXT "0000"）
+- 文字をまとめてつなぐ（TEXTJOIN）
+- 何か月たったか（DATEDIF）

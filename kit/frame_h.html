@@ -1,0 +1,55 @@
+<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#12324A;font-family:"Noto Sans CJK JP";color:#fff}
+.s{position:absolute;inset:0 0 170px 0;display:none;overflow:hidden}
+#cap{position:absolute;left:0;right:0;bottom:0;height:170px;background:#0A1F30;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:60px;white-space:nowrap}
+#tag{position:absolute;right:36px;top:26px;font-size:28px;font-weight:700;color:#C9D6DF;display:flex;align-items:center;gap:12px}
+#tag i{width:30px;height:30px;border-radius:8px;background:#fff;border:4px solid #C9D6DF;position:relative}#tag i:after{content:"";position:absolute;inset:4px 7px;background:#FF7A1A;transform:skewX(-18deg)}
+#note{position:absolute;left:40px;top:24px;font-size:28px;font-weight:700;color:#C9D6DF}
+#prog{position:absolute;left:40px;top:22px;display:flex;gap:14px}#prog b{font-size:30px;padding:6px 24px;border-radius:14px;background:#1E4866;color:#9FB6C5}#prog b.on{background:#FFC247;color:#12324A}
+.e{position:absolute;white-space:nowrap}.c{left:0;width:1920px;text-align:center}.b{font-weight:900;line-height:1.2}
+.y{color:#FFC247}.o{color:#FF9A45}.g{color:#C9D6DF;font-weight:700}
+.f{width:212px;height:150px;background:#fff;border-radius:14px;color:#12324A;font-weight:900;font-size:32px;text-align:center;padding-top:90px;box-shadow:0 10px 0 #0A1F30}
+.f:before{content:"";position:absolute;left:20px;right:20px;top:18px;height:62px;border-radius:4px;background:linear-gradient(#2E9E6B 0 18px,transparent 18px),repeating-linear-gradient(#0000 0 18px,#C9D6DF 18px 22px),repeating-linear-gradient(90deg,#E9F0F4 0 40px,#C9D6DF 40px 44px)}
+.f.n{outline:8px solid #FF7A1A}.nh{background:#fff!important}.maru{display:inline-block;width:.75em;height:.75em;border:.14em solid #FFC247;border-radius:50%;vertical-align:-.05em}
+.k{background:#fff;color:#12324A;font-weight:900;border-radius:30px;box-shadow:0 0 0 10px #C9D6DF,0 26px 0 6px #C9D6DF,0 40px 0 8px #0A1F30;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.k.h{background:#FFC247}
+.chip{border-radius:22px;background:#1E4866;font-weight:900;font-size:56px;padding:18px 44px}.chip.on{background:#FFC247;color:#12324A}
+.pan{background:#fff;color:#12324A;border-radius:18px;box-shadow:0 14px 0 #0A1F30;overflow:hidden}
+.fold{background:#FFC247;border-radius:10px 26px 26px 26px;box-shadow:0 14px 0 #0A1F30}.fold:before{content:"";position:absolute;left:0;top:-38px;width:250px;height:60px;background:#FFC247;border-radius:20px 20px 0 0}
+.fold span{position:absolute;left:40px;top:20px;font-size:54px;font-weight:900;color:#12324A}
+table{border-collapse:collapse;font-size:36px;font-weight:700}td,th{border:2px solid #C9D6DF;padding:9px 20px;text-align:left;white-space:nowrap;height:62px}th{background:#E3ECF1;font-weight:900}td.r{text-align:right}td.m,th.m{background:#FFE3A6}td.x{background:#FFD0C2}
+.nt{border-radius:16px;background:#FFC247;color:#12324A;font-weight:900;font-size:46px;padding:12px 30px}
+.ok{color:#FFC247;font-weight:900}.bad{color:#FF9A45;font-weight:900}
+.gt{font-size:32px}.gt td,.gt th{height:56px;padding:4px 18px}.fm{font-family:"Noto Sans Mono CJK JP";font-weight:700;background:#0A1F30;border-radius:18px}.d{color:#FF7A1A}</style>
+<div class=s id=s0></div><div class=s id=s1></div><div class=s id=s2></div><div class=s id=s3></div><div class=s id=s4></div><div class=s id=s5></div><div class=s id=s6></div><div class=s id=s7></div>
+<div id=note>画面は図解です／データは架空です</div><div id=prog><b>1 準備</b><b>2 結合</b><b>3 更新</b></div><div id=tag><i></i>ポチッと時短ラボ</div><div id=cap></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),3),L=(a,b,x)=>a+(b-a)*x;
+const N='札幌 仙台 大宮 千葉 新宿 横浜 静岡 名古屋 京都 梅田 広島 福岡'.split(' ');let T,ST,EL,DUR;
+// E(style,html,in,out,fx,cls,press)
+const E=(st,h,a,z,fx='up',c='',p='')=>`<div class="e ${c}" style="${st}" data-a="${a}" data-z="${z||''}" data-fx="${fx}" data-p="${p}"><div class=w>${h}</div></div>`;
+const at=(x,l,t,w,h)=>`left:${l}px;top:${t}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}${x}`;
+const bolt=(s)=>`<svg width=${s} height=${s} viewBox="290 220 225 300"><path d="M432 235L305 392H388L362 500L495 335H410Z" fill="#FF7A1A" stroke="#FF7A1A" stroke-width=12 stroke-linejoin=round /></svg>`;
+const TB=(h,r,m=-1,x)=>`<table><tr>${h.map((c,i)=>`<th class="${i==m?'m':''}">${c}</th>`).join('')}</tr>${r.map(q=>`<tr>${q.map((c,i)=>`<td class="${typeof c=='number'?'r ':''}${i==m?'m':''}${c===''?' x':''}">${typeof c=='number'?c.toLocaleString():(c===''?'　':c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const H=['日付','商品','数量','売上'];
+const R1=[['11/01','抹茶ラテ',3,1560],['11/01','チーズケーキ',11,6160],['11/01','ブレンドコーヒー',2,840]],R2=[['11/01','ブレンドコーヒー',5,2100],['11/01','ブレンドコーヒー',3,1260]],R12=[['11/30','サンドイッチ',1,640],['11/30','抹茶ラテ',6,3120]],R13=[['11/01','チーズケーキ',10,5600],['11/01','抹茶ラテ',5,2600]];
+const P=n=>r=>[n+'.xlsx',...r],ALL=[...R1.slice(0,2).map(P('01_札幌店')),...R2.map(P('02_仙台店')),['…','…','…','…','…'],...R12.map(P('12_福岡店'))];
+const HS=['ファイル名',...H];
+const foldr=(l,t,w,h,a,z,n='店舗別')=>E(at('',l,t,w,h),`<span>${n}</span>`,a,z,'pop','fold');
+const key=(txt,l,t,w,h,fs,a,z,p)=>E(at(`font-size:${fs}px;`,l,t,w,h),txt,a,z,'pop','k',p);
+/*SCENES*/
+SCENES.forEach((f,i)=>$('s'+i).innerHTML=f());
+function tm(x){const [a,o]=x.split('+');const [s,i]=a.split('.').map(Number);const l=T.find(q=>q.s==s&&q.i==i);if(!l)throw x;return l.a-.06+(o?+o:0)}
+function init(t,d){T=t;DUR=d;ST=[...Array(8)].map((_,s)=>s?(T.find(q=>q.s==s)||{a:1e9}).a-.2:0);EL=[...document.querySelectorAll('[data-a]')].map(e=>({e,w:e.firstChild,s:+e.parentNode.id[1],a:tm(e.dataset.a),z:e.dataset.z?tm(e.dataset.z):1e9,fx:e.dataset.fx,p:e.dataset.p?tm(e.dataset.p):0,x:parseFloat(e.style.left),y:parseFloat(e.style.top)}))}
+function seek(t){let s=7;while(t<ST[s])s--;let sig=s+'|';
+ for(let i=0;i<8;i++)$('s'+i).style.display=i==s?'block':'none';
+ const c=T.filter(q=>t>=q.a-.05).pop(),ct=c&&t<c.b+.35?c.cap:'';$('cap').textContent=ct;sig+=ct;
+ $('note').style.display=s<2?'block':'none';$('prog').style.display='none';[...$('prog').children].forEach((b,i)=>b.className=i==s-2?'on':'');$('tag').style.display=typeof TAG_OFF!='undefined'&&t>tm(TAG_OFF)?'none':'flex';
+ for(const q of EL){if(q.s!=s)continue;const on=t>=q.a&&t<q.z;q.e.style.visibility=on?'visible':'hidden';if(!on)continue;
+  const k=ez((t-q.a)/.28);let tr='',op=k;
+  if(q.fx=='up')tr=`translateY(${(1-k)*36}px)`;else if(q.fx=='pop'){const v=cl((t-q.a)/.3);tr=`scale(${v<1?.7+.3*(1+2.2*Math.pow(v-1,3)+1.2*Math.pow(v-1,2)):1})`}else if(q.fx=='drop')tr=`translateY(${(1-k)*-160}px)`;else if(q.fx=='none')op=1;
+  else if(q.fx.startsWith('fly')){op=1;const [x,y]=q.fx.slice(4).split(',').map(Number),v=Math.pow(cl((t-(q.z-.55))/.5),2);tr=`translate(${(x-q.x)*v}px,${(y-q.y)*v}px)`}
+  if(q.p){const u=t-q.p;const d=u<0?0:u<.16?26:Math.max(0,26*(1-(u-.16)/.1));tr+=` translateY(${d}px)`;q.e.classList.toggle('h',u>=0);if(q.e.classList.contains('k'))q.e.style.boxShadow=d>0?`0 0 0 10px #C9D6DF,0 ${26-d}px 0 6px #C9D6DF,0 ${40-d}px 0 8px #0A1F30`:''}
+  q.e.style.transform=tr;q.e.style.opacity=op;sig+=tr+op+(q.p&&t>q.p)+';'}
+ return sig}
+</script>
