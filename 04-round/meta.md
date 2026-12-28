@@ -10,3 +10,7 @@
 合計だけを丸めた場合、IFなどの比較に使った場合、3,600行に増やした場合（四捨五入と切り捨ての差）も、実際に計算して確かめました。
 画面は図解、データは架空です。計算結果は互換ソフトのLibreOfficeで確認しています。
 音声: VOICEVOX:春日部つむぎ
+
+# 投稿済み（2026-12-28）
+本編 https://www.youtube.com/watch?v=5lrbIrfP4Uk
+ショート https://www.youtube.com/watch?v=WkoAV926Un4
