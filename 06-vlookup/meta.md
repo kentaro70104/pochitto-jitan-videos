@@ -11,3 +11,7 @@ TRUEに変えた場合、値段表の並びを崩した場合、3,600行の売�
 並びを崩した表でFALSEを省いたときの結果は、ソフトの探し方によって変わります。動画の「別の探し方」は、二分探索を自分でプログラムにして計算したものです。
 画面は図解、データは架空です。計算結果は互換ソフトのLibreOfficeで確認しています。
 音声: VOICEVOX:春日部つむぎ
+
+# 投稿済み（2026-12-29）
+本編 https://www.youtube.com/watch?v=jtbI1IaNn1c
+ショート https://www.youtube.com/watch?v=_mMXb427aHg
