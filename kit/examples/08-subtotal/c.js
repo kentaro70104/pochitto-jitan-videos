@@ -1,0 +1,5 @@
+const D=[['仙台','抹茶ラテ','1,040'],['横浜','抹茶ラテ','2,600'],['仙台','サンドイッチ','640'],['横浜','チーズケーキ','1,120'],['仙台','コーヒー','420'],['横浜','サンドイッチ','1,280']];
+const SE=[0,2,4],YO=[1,3,5],AL=[0,1,2,3,4,5],RED='#D9480F';
+// 売上表。o.r 見える行, o.m 黄色の行, o.x 赤い行, o.t 合計, o.tc 合計の色, o.l 合計の名前, o.f 絞り込みの店, o.w 幅 o.h 行の高さ o.s 文字
+const UT=(o={})=>{const st=`height:${o.h||84}px;padding:0 22px`,n=`${st};background:#E3ECF1;color:#5B7486;text-align:center;width:${o.nw||76}px`;
+return `<table style="width:${o.w||860}px;font-size:${o.s||44}px"><tr><th style="${n}">1</th><th class="${o.f?'m':''}" style="${st}">店${o.f?' ▼':''}</th><th style="${st}">商品</th><th style="${st};text-align:right">売上</th></tr>${(o.r||AL).map(i=>`<tr><td style="${n}">${i+2}</td>${D[i].map((c,j)=>`<td class="${(o.m||[]).includes(i)?'m':(o.x||[]).includes(i)?'x':''}" style="${st};text-align:${j==2?'right':'left'}">${c}</td>`).join('')}</tr>`).join('')}${o.t!=null?`<tr><th colspan=3 style="${st}">${o.l||'合計（SUM）'}</th><th class="${o.tc||''}" style="${st};text-align:right${o.tc=='x'?';background:#FFD0C2':''}">${o.t}</th></tr>`:''}</table>`};
