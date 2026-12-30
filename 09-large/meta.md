@@ -6,3 +6,6 @@
 ぴったり3つ足すのか、同じ点も全員入れるのか、先に決めておくのがおすすめです。
 画面は図解、データは架空です。計算結果は互換ソフトのLibreOfficeで確認しています。
 音声: VOICEVOX:春日部つむぎ
+
+# 投稿済み（2026-12-30）
+https://www.youtube.com/watch?v=iGgsHnjQhDU

@@ -10,3 +10,7 @@
 手で行を隠した場合（9と109の違い）、3,600行・12店舗の表に小計を入れた場合（SUMだと合計が2倍）も、実際に計算して確かめました。
 画面は図解、データは架空です。計算結果は互換ソフトのLibreOfficeで確認しています。
 音声: VOICEVOX:春日部つむぎ
+
+# 投稿済み（2026-12-30）
+本編 https://www.youtube.com/watch?v=rBD3FRsZaHw
+ショート https://www.youtube.com/watch?v=Jy_ijvxfT6Q
