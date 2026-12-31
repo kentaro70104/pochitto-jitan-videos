@@ -11,3 +11,7 @@
 人数をそろえた場合、2店とも上がったのに全体が下がる場合、3,600行を店別と商品別にまとめた場合も、実際に計算して確かめました。
 画面は図解、データは架空です。計算結果は互換ソフトのLibreOfficeで確認しています。
 音声: VOICEVOX:春日部つむぎ
+
+# 投稿済み（2026-12-31）
+本編 https://www.youtube.com/watch?v=H20Y1sUIbvA
+ショート https://www.youtube.com/watch?v=GdUQ6u9oMcA
