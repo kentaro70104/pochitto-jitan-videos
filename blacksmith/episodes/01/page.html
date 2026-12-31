@@ -1,0 +1,76 @@
+<!DOCTYPE html><meta charset=utf8><style>@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}body{margin:0;background:#000}</style><canvas id=c width=1080 height=1920></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1080,H=1920;
+const CL=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k,eo=x=>1-(1-CL(x))**3,ss=x=>{x=CL(x);return x*x*(3-2*x)};
+const rnd=s=>{let x=Math.sin(s*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+const HITS=[.6,2.3,4.8,6.7,9.4,11.2,13.2,15,37,37.65,38.3,38.95];
+const JP='"Noto Sans CJK JP"',CREAM='#F4EEE2',OR='#FF9A2B',YE='#FFD45A';
+function heat(t){return t<17?1:t<23.6?1-.62*ss((t-17)/2)-.38*ss((t-20)/3.6):t<34?0:t<36?ss((t-34)/1.7):t<42.6?1:t<47.2?mix(1,.55,(t-42.6)/4.6):mix(.55,.25,(t-47.2)/4.8)}
+function col(h){const s=[[0,[22,22,26]],[.35,[130,22,10]],[.7,[240,95,20]],[1,[255,196,80]]];for(let i=1;i<s.length;i++)if(h<=s[i][0]){const k=(h-s[i-1][0])/(s[i][0]-s[i-1][0]);return'rgb('+s[i][1].map((v,j)=>Math.round(mix(s[i-1][1][j],v,k)))+')'}}
+function T(s,x,y,size,o={}){g.save();g.globalAlpha*=o.a??1;g.translate(x,y);g.scale(o.s??1,o.s??1);g.font=o.f=='A'?`${size}px Anton`:`${o.w||900} ${size}px ${JP}`;g.textAlign=o.al||'center';g.textBaseline='middle';if(o.ls)g.letterSpacing=o.ls+'px';if(o.st){g.lineJoin='round';g.lineWidth=o.sw||14;g.strokeStyle=o.st;g.strokeText(s,0,0)}g.fillStyle=o.c||CREAM;g.fillText(s,0,0);g.restore()}
+const P=(t,t0)=>({a:CL((t-t0)/.08),s:1+.28*(1-eo((t-t0)/.22))});
+function pair(t,t0,jp,en,y,js,es,o={}){if(t<t0)return;const p=P(t,t0);T(jp,540,y,js,{...p,...o});T(en,540,y+js*.6+es*.75,es,{...p,f:'A',c:o.ec||OR,ls:2})}
+function RR(x,y,w,h,r,f,s,lw){g.beginPath();g.roundRect(x,y,w,h,r);if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=lw||4;g.stroke()}}
+function ang(t){let pr=-9,nx=99;for(const h of HITS){if(h<=t)pr=h;else{nx=h;break}}
+ let a=16*eo((t-pr)/.4);const d=nx-t;if(d<.13)a=23*(1-((.13-d)/.13)**2);else if(d<.42)a=mix(a,23,ss((.42-d)/.29));return a*Math.PI/180}
+function stage(t,ham,leaf){const h=heat(t);let last=-9;for(const x of HITS)if(x<=t)last=x;const im=Math.exp(-(t-last)*9);
+ let bg=g.createRadialGradient(520,1410,20,520,1370,1200);const k=.35+.65*h+.25*im*h;
+ bg.addColorStop(0,`rgba(190,66,14,${.95*k})`);bg.addColorStop(.42,`rgba(84,28,12,${.9*k})`);bg.addColorStop(1,'rgba(18,18,23,0)');g.fillStyle=bg;g.fillRect(-900,-900,W+1800,H+1800);
+ for(let i=0;i<46;i++){const sp=50+rnd(i)*110,y=1700-((t*sp+rnd(i+99)*1700)%1700),x=rnd(i+7)*W+Math.sin(t*1.3+i)*26,f=CL(y/500)*(.15+.5*rnd(i+50))*(.15+.85*h);g.fillStyle=`rgba(255,${140+rnd(i+3)*80|0},50,${f})`;g.beginPath();g.arc(x,y,1.5+rnd(i+20)*3.5,0,7);g.fill()}
+ g.save();g.translate(75,923);g.scale(1.15,1.15);
+ g.fillStyle='#5A3A24';g.fillRect(225,662,400,300);g.fillStyle='#432917';g.fillRect(225,662,400,14);g.fillRect(225,740,400,20);
+ g.fillStyle='#CFC9BE';g.fill(new Path2D('M300 432H610V486C565 494 525 512 508 548C502 578 525 602 575 612V662H275V612C325 602 348 578 342 548C334 520 312 508 288 503C225 496 175 472 145 442H300Z'));
+ g.fillStyle='#F1ECE2';g.fillRect(300,432,310,13);
+ const sq=im*7;
+ g.strokeStyle='#8C8A8C';g.lineWidth=13;g.lineCap='round';g.beginPath();g.moveTo(-120,372);g.lineTo(150,402);g.lineTo(258,402);g.moveTo(-120,452);g.lineTo(150,430);g.lineTo(258,430);g.stroke();g.fillStyle='#6d6b6e';g.beginPath();g.arc(150,416,17,0,7);g.fill();
+ if(!leaf){g.save();g.shadowColor=`rgba(255,120,20,${h})`;g.shadowBlur=60*h;const gr=g.createLinearGradient(235,0,590,0);gr.addColorStop(0,col(h*.35));gr.addColorStop(.35,col(h*.8));gr.addColorStop(.6,col(h));gr.addColorStop(1,col(h*.9));g.beginPath();g.roundRect(222,402+sq*.5,365+sq*2,30-sq*.5,7);g.fillStyle=gr;g.fill();g.restore();
+ if(h<.5){g.globalAlpha=1-h*2;g.strokeStyle='#85858f';g.lineWidth=2.5;g.beginPath();g.roundRect(222,402,365,30,7);g.stroke();g.globalAlpha=1}
+ }else{g.save();g.shadowColor=`rgba(255,120,20,${h})`;g.shadowBlur=60*h;const gr=g.createLinearGradient(235,0,590,0);gr.addColorStop(0,col(h*.35));gr.addColorStop(.3,col(h*.75));gr.addColorStop(.7,col(h));gr.addColorStop(1,col(h*.85));g.fillStyle=gr;
+ g.fill(new Path2D('M222 411C270 409 310 412 345 404C375 362 430 322 500 316C548 312 590 326 628 300C618 352 590 398 530 418C470 436 400 432 345 420C310 424 270 423 222 424Z'));g.restore();
+ g.strokeStyle=h>.5?'rgba(140,30,5,.75)':'rgba(150,150,160,.8)';g.lineWidth=4.5;g.stroke(new Path2D('M345 412C420 398 510 366 622 304M412 395C420 370 440 350 462 338M470 377C482 352 505 335 528 328M432 391C455 402 480 408 505 408M492 368C518 376 542 378 562 372'));}
+g.restore();
+ // hammer leaves during quiet middle
+ const off=0;if(ham){
+ g.save();g.translate(75+425*1.15,923+401*1.15);g.scale(1.15,1.15);g.translate(off*760,-off*160);g.translate(460,-99);g.rotate(ang(t));g.translate(-460,99);
+ RR(20,-118,520,36,14,'#C98343');g.fillStyle='#F1ECE2';g.fill(new Path2D('M-54 0V-62L-42 -76V-122L-30 -182H30L42 -122V-76L54 -62V0Z'));g.fillStyle='#BDB6A9';g.fill(new Path2D('M30 -182L42 -122V-76L54 -62V0H34V-60L24 -76V-122V-122L14 -182Z'));g.restore();}
+ for(const x of HITS){const d=t-x;if(d<0||d>.75)continue;for(let i=0;i<44;i++){const s=x*91+i*3.3,a=-Math.PI*(.04+.92*rnd(s)),v=420+rnd(s+1)*1100,L=.3+rnd(s+2)*.42;if(d>L)continue;const f=u=>[563+Math.cos(a)*v*u,1382+Math.sin(a)*v*u*.8+1100*u*u],[x1,y1]=f(d),[x0,y0]=f(Math.max(0,d-.03));g.strokeStyle=`rgba(255,${170+rnd(s+4)*70|0},${60+rnd(s+5)*80|0},${1-d/L})`;g.lineWidth=2+rnd(s+3)*5;g.lineCap='round';g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()}
+  if(d<.12){const q=g.createRadialGradient(563,1382,0,563,1382,260);q.addColorStop(0,`rgba(255,240,190,${.9*(1-d/.12)})`);q.addColorStop(1,'rgba(255,170,60,0)');g.fillStyle=q;g.fillRect(260,1090,620,560)}}
+ return im}
+const SC=[0,4.6,9.2,13,16.8,20.4,24.6,29.2,34,36.8,39.6,42.6,47.2,52].map((v,i,a)=>[v,a[i+1]]).slice(0,-1);
+const WH='#F7F4EE',GY='#D3CEC5',KEY='#FFD23F',LAT='"Noto Sans CJK JP"';
+// rich line: *word* = blacksmith-related keyword, the only emphasis used
+function L(s,x,y,size,t,t0,o={}){if(t<t0)return;g.save();g.globalAlpha*=CL((t-t0)/.2)*(o.a??1);g.textBaseline='alphabetic';g.textAlign='left';
+ const seg=s.split('*').map((v,i)=>[v,i%2]).filter(v=>v[0]);const F=k=>k?`900 ${size*(o.k||1.18)}px ${LAT}`:`${o.w||500} ${size}px ${LAT}`;
+ const ws=seg.map(([v,k])=>{g.font=F(k);return g.measureText(v).width});const tot=ws.reduce((a,b)=>a+b,0);let px=o.al=='left'?x:o.al=='right'?x-tot:x-tot/2;
+ seg.forEach(([v,k],i)=>{g.font=F(k);g.fillStyle=k?KEY:(o.c||WH);g.fillText(v,px,y);px+=ws[i]});g.restore()}
+const J=(s,y,t,t0,size=84,o={})=>L(s,540,y,size,t,t0,o),E=(s,y,t,t0,size=50,o={})=>L(s,540,y,size,t,t0,{w:400,c:GY,k:1.05,...o});
+function big(s,y,size,t,t0,f){if(t<t0)return;g.save();g.globalAlpha*=CL((t-t0)/.2);T(s,540,y,size,{c:KEY,f,ls:f?6:0});g.restore()}
+
+// camera per scene: zoom from,to, focus shift x, screen y of the anvil face, hammer?, leaf?, exposure
+const CAM=[[1.42,1.3,0,1415,1,0,1],[1,1.07,0,1390,1,0,1],[1.45,1.55,-90,1400,1,0,1],[1.3,1.42,110,1400,1,0,1],[1.05,1.12,0,1390,0,0,.8],[1.7,2.25,0,1330,0,0,.9],[1.1,1.02,0,1390,0,0,1],[1.02,1.1,0,1390,0,0,1],[1.6,1.8,40,1360,0,0,1],[1.25,1.35,0,1400,1,0,1],[1.75,1.95,-40,1360,0,1,1],[1.05,1.12,0,1400,0,1,1],[1.25,1.32,0,1420,0,1,.75]];
+function hl(s,y,size,t,t0,f,z=1){if(t<t0)return;const k=eo((t-t0)/.5);g.save();g.globalAlpha*=CL((t-t0)/.25);T(s,540,y,size,{c:KEY,f,ls:f?6:0,s:z*(1.12-.12*k)*(1+.008*(t-t0))});g.restore()}
+window.draw=t=>{const n=SC.findIndex(s=>t<s[1]),[a,b]=SC[n],u=(t-a)/(b-a),C=CAM[n];let last=-9;for(const x of[...HITS,24.6,42.6])if(x<=t)last=x;const big=last==24.6||last==42.6;const sh=Math.exp(-(t-last)*(big?5:14))*(big?16:8);
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#141418';g.fillRect(0,0,W,H);
+ const z=mix(C[0],C[1],u);g.setTransform(z,0,0,z,540+C[2]-563*z+Math.sin(t*190)*sh,C[3]-1382*z+Math.cos(t*230)*sh);stage(t,C[4],C[5]);g.setTransform(1,0,0,1,0,0);
+ const v=g.createRadialGradient(540,1300,300,540,1200,1250);v.addColorStop(0,`rgba(8,8,11,${1-C[6]})`);v.addColorStop(1,'rgba(8,8,11,.85)');g.fillStyle=v;g.fillRect(0,0,W,H);
+ const d=g.createLinearGradient(0,0,0,1090);d.addColorStop(0,'rgba(12,12,16,.86)');d.addColorStop(.85,'rgba(12,12,16,.74)');d.addColorStop(1,'rgba(12,12,16,0)');g.fillStyle=d;g.fillRect(0,0,W,1090);
+ if(n==6||n==11){const q=t-a;if(q<1){g.strokeStyle=`rgba(255,210,63,${.55*(1-q)})`;g.lineWidth=14*(1-q)+1;g.beginPath();g.arc(540,620,150+eo(q)*900,0,7);g.stroke()}}
+ g.globalAlpha=CL((b-.22-t)/.25);
+ if(n==0){J('この仕事の名前には、',480,t,-1,84);J('秘密がある。',650,t,2.3,112,{w:700});E('This job’s name hides a secret.',770,t,2.3,56)}
+ if(n==1){hl('BLACKSMITH',420,182,t,4.8,'A');J('ブラックスミス',620,t,4.8,72);J('なぜ「*ブラック*」？',820,t,6.7,88);E('Why “*black*”?',905,t,6.7,56)}
+ if(n==2){J('黒い服だから？',560,t,9.4,108);E('Black clothes?',670,t,9.4,62)}
+ if(n==3){J('すすで汚れるから？',560,t,13.2,100);E('Covered in soot?',670,t,13.2,62)}
+ if(n==4){J('どちらも、違う。',560,t,17.2,108);E('Neither.',670,t,17.2,62)}
+ if(n==5){J('答えは、火が消えたあとに',500,t,20.8,76);J('現れる。',630,t,20.8,76);E('The answer appears when the fire dies.',750,t,21.6,52)}
+ if(n==6){hl('鉄',520,440,t,24.6);J('黒い金属と呼ばれた、*鉄*',880,t,25.6,72);E('*Iron*, once called “black metal”',965,t,25.6,54)}
+ if(n==7){J('つまり、*ブラックスミス*とは',430,t,29.5,66);hl('鉄の職人',640,205,t,30.7);E('A *blacksmith* is one who works *iron*.',835,t,30.7,54)}
+ if(n==8){J('火で熱し、',600,t,34.1,120);E('Heat it.',715,t,34.1,64)}
+ if(n==9){J('叩いて、',600,t,37,120);E('Hammer it.',715,t,37,64)}
+ if(n==10){J('形にする。',600,t,39.8,120);E('Give it a shape.',715,t,39.8,64)}
+ if(n==11){J('日本では、こう呼ぶ',330,t,42.6,72);hl('鍛冶屋',590,300,t,42.6);E('In Japan: *Kajiya*',850,t,43.2,64)}
+ if(n==12){J('次回',400,t,47.4,64,{w:400});J('作るのは、刀だけじゃない。',560,t,48.2,74,{w:700});E('Next: they make more than swords.',660,t,48.2,54);L('Blacksmith',540,830,58,t,49.4,{c:KEY,w:900});L('鉄を打つ職人',540,905,48,t,49.4,{c:WH})}
+ g.globalAlpha=1;
+ let bk=n==0?0:1-CL((t-a)/.18);if(n<12)bk=Math.max(bk,CL((t-(b-.12))/.1));else bk=CL((t-(b-.5))/.45);if(n==6||n==11)bk=t<b-.12?0:bk;
+ if(bk>0){g.fillStyle=`rgba(0,0,0,${bk})`;g.fillRect(0,0,W,H)}
+ if(n==6&&t-a<.25){g.fillStyle=`rgba(255,236,190,${.8*(1-(t-a)/.25)})`;g.fillRect(0,0,W,H)}
+};
+</script>
