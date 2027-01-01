@@ -14,4 +14,4 @@ Run by the family of Japanese blacksmith Yukio Kanari.
 
 タグ: blacksmith, ブラックスミス, 鍛冶屋, 鍛鉄, wrought iron
 資料: https://www.dictionary.com/browse/Blacksmiths （門や柵、調理道具、照明） / https://www.iron-kanari.com/ （門扉、手すり、外灯）
-状態: 未投稿
+状態: 投稿済み https://www.youtube.com/watch?v=zd3KbOulwXs
