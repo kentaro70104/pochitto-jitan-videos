@@ -15,3 +15,7 @@
 8時間を1日分から31日分まで足した場合と、出勤と退勤の9,216通りの組み合わせも、計算して確かめました。
 画面は図解、データは架空です。計算結果は互換ソフトのLibreOfficeで確認しています。
 音声: VOICEVOX:春日部つむぎ
+
+# 投稿済み（2027-01-02）
+本編 https://www.youtube.com/watch?v=5i0TUezo35Q
+ショート https://www.youtube.com/watch?v=8iui3f_kl0M
