@@ -1,0 +1,21 @@
+// 勤務時間の表。o.t 合計の表示, o.x 合計を赤, o.m 合計を黄, o.h 行の高さ, o.s 文字, o.w 幅
+const DY=[['月','8:00'],['火','9:30'],['水','7:45'],['木','8:15'],['金','7:00']];
+const WT=(o={})=>{const st=`height:${o.h||100}px;padding:0 34px`;return `<table style="width:${o.w||760}px;font-size:${o.s||54}px"><tr><th style="${st};width:80px"></th><th style="${st}">A 曜日</th><th style="${st};text-align:right">B 時間</th></tr>${DY.map((r,i)=>`<tr><th style="${st};text-align:center">${i+2}</th><td style="${st}">${r[0]}</td><td style="${st};text-align:right">${r[1]}</td></tr>`).join('')}<tr><th style="${st};text-align:center">7</th><td style="${st};background:${o.x?'#FFD0C2':o.m?'#FFE3A6':'#fff'}">合計</td><td style="${st};text-align:right;font-weight:900;font-size:1.25em;background:${o.x?'#FFD0C2':o.m?'#FFE3A6':'#fff'}">${o.t||''}</td></tr></table>`};
+// 時計（24時間で1周）
+const clock=s=>`<svg width=${s} height=${s} viewBox="0 0 400 400"><circle cx=200 cy=200 r=180 fill="#fff" stroke="#C9D6DF" stroke-width=14 /><path d="M200 60A140 140 0 1 1 199 60" fill="none" stroke="#FF7A1A" stroke-width=22 /><path d="M150 32L204 60L156 98Z" fill="#FF7A1A"/><text x=200 y=190 text-anchor=middle font-size=86 font-weight=900 fill="#12324A">24時</text><text x=200 y=285 text-anchor=middle font-size=74 font-weight=900 fill="#D9480F">→ 0</text></svg>`;
+const tb=(o,a,z,f='none')=>E(at('',60,360),WT({w:960,h:92,s:56,...o}),a,z,f,'pan');
+const big=(x,a,z,fs=96,f='pop',t=1050)=>E(at(`font-size:${fs}px;line-height:1.3`,-10,t),x,a,z,f,'c b');
+const box=(l,t,w,h,x,a,z,f='up')=>E(at('padding:24px;text-align:center',l,t,w,h),x,a,z,f,'pan');
+const mo='font-family:Noto Sans Mono CJK JP';
+const s0=()=>tb({},'0.0','0.1')+big('5日で <span class=y>40時間半</span>','0.0','0.1',110,'none')+tb({t:'16:30',x:1},'0.1','0.3')+big('合計が <span class=o style="font-size:150px">16:30</span>','0.1','0.2',96,'pop',1030)+big('式は <span class=y>正しい</span>','0.2','0.3',110)
++big('<span class=y>40:30</span>','0.3','0.4',190,'up',390)+big('− <span class=o>16:30</span>','0.3+.2','0.4',190,'up',620)+big('＝ 24:00','0.3+.6','0.4',190,'pop',880)
++E(at('',240,370),clock(600),'0.4','0.5','pop')+big('24時間で <span class=o>0に戻る</span>','0.4+.3','0.5',100)
++['8:00','16:00','0:00'].map((x,i)=>box(60,370+i*225,960,200,`<div class=b style="display:flex;justify-content:space-between;align-items:center;height:152px;padding:0 50px"><span style="font-size:76px">${i+1}日分</span><span style="font-size:130px;color:${i==2?'#D9480F':'#12324A'}">${x}</span></div>`,'0.5'+(i?'+'+i*.4:''),'0.6')).join('')+big('本当は <span class=y>24時間</span>','0.5+1.1','0.6',96)
++box(60,390,960,280,'<div class=b style="font-size:60px">20日の合計</div><div class=b style="font-size:140px">160時間</div>','0.6','0.7')+box(60,760,960,280,'<div class=b style="font-size:60px">画面の表示</div><div class=b style="font-size:140px;color:#D9480F">16:00</div>','0.6+.7','0.7','pop')+big('入力ミスではありません','0.6+1.1','0.7',76,'up',1095)
++big('合計のセルで','0.7','0.10',70,'up',380)+big('<span class=y>Ctrl ＋ 1</span>','0.7+.2','0.10',110,'up',475)+big('ユーザー定義','0.7+.5','0.10',70,'up',645)
++box(60,760,960,230,`<div class=b style="font-size:150px;line-height:180px;${mo}">h:mm</div>`,'0.7+.5','0.8')+box(60,760,960,230,`<div class=b style="font-size:150px;line-height:180px;${mo}"><span style="color:#D9480F">[</span>h<span style="color:#D9480F">]</span>:mm</div>`,'0.8','0.10','none')+E(at('',390,1020,300,200),bolt(140),'0.9','0.10','none','k nh','0.9+.08')
++tb({t:'40:30',m:1},'0.10','0.11')+big('<span class=y style="font-size:170px">40:30</span>','0.10','0.11',100,'pop',1020)
++big('40:30　×　1,200円','0.11','0.13',92,'up',400)+big('そのまま掛けると…','0.11+.6','0.12',80,'up',640)
++box(60,550,960,290,'<div class=b style="font-size:56px">正しい答え</div><div class=b style="font-size:140px">48,600円</div>','0.12','0.13')+box(60,880,960,290,'<div class=b style="font-size:56px">出てきた答え</div><div class=b style="font-size:140px;color:#D9480F">2,025円</div>','0.12+.9','0.13','pop')
++E(at('',330,400,420,420),'<img src=pochi.svg width=420 height=420>','0.13','','pop')+E(at('font-size:100px',-10,850),'<span class=y>答えは本編</span>へ','0.13+.1','','up','c b')+E(at('font-size:44px',-10,995),'夜勤の時間の出し方も、試しました','0.13+.3','','up','c g')+E(at('font-size:30px;line-height:1.6',-10,1085),'音声 VOICEVOX:春日部つむぎ ／ データは架空<br>画面は図解 ／ LibreOfficeで計算を確認','0.13+.3','','up','c g');
+const TITLE='40時間半が <span class=y>16時間半に？</span>';
